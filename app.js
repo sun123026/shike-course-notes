@@ -481,8 +481,8 @@
     reviewQueue = data.reviewCards.filter((card) => {
       const noteId = card.noteId;
       return state.reviews[noteId] !== "mastered";
-    }).slice(0, 1);
-    if (!reviewQueue.length) reviewQueue = data.reviewCards.slice(0, 1);
+    }).slice(0, 4);
+    if (!reviewQueue.length) reviewQueue = data.reviewCards.slice(0, 4);
     reviewIndex = 0;
     const mastered = Object.values(state.reviews).filter((value) => value === "mastered").length;
     $("#review-mastered").textContent = mastered;

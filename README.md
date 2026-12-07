@@ -4,7 +4,7 @@
 
 ## 当前内容
 
-网站目前只保存一篇课堂白板笔记，原图位于 `assets/whiteboard-note.jpg`，笔记数据位于 `notes-data.js`。
+网站目前只保存一篇根据课堂记录整理的「GitHub 使用与人工智能应用笔记」，内容位于 `notes-data.js`。
 
 ## 功能
 
