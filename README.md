@@ -2,6 +2,10 @@
 
 一个无需构建、可直接部署到 GitHub Pages 的课程笔记网站。
 
+## 当前内容
+
+网站目前只保存一篇课堂白板笔记，原图位于 `assets/whiteboard-note.jpg`，笔记数据位于 `notes-data.js`。
+
 ## 功能
 
 - 学习台、全部笔记、今日复习三种视图

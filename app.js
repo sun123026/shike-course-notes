@@ -356,19 +356,21 @@
         <span>知序同学整理</span>
         <div class="article-tags">${note.tags.map((tag) => `<span># ${escapeHtml(tag)}</span>`).join("")}</div>
       </div>
-      <div class="article-goals">
-        <span>学习目标 / LEARNING OBJECTIVES</span>
-        <ol>${note.goals.map((goal) => `<li>${escapeHtml(goal)}</li>`).join("")}</ol>
-      </div>
+      ${note.goals ? `
+        <div class="article-goals">
+          <span>学习目标 / LEARNING OBJECTIVES</span>
+          <ol>${note.goals.map((goal) => `<li>${escapeHtml(goal)}</li>`).join("")}</ol>
+        </div>
+      ` : ""}
       ${note.sections.map(sectionMarkup).join("")}
-      <div class="article-quiz">
-        <span>CHECK YOURSELF / 自测一下</span>
-        <h3>${escapeHtml(note.quiz.question)}</h3>
-        <p class="quiz-answer">${
-          "先在心里回答，然后再查看参考答案。主动回忆比重复阅读更有效。"
-        }</p>
-        <button type="button" id="show-answer-button">查看参考答案</button>
-      </div>
+      ${note.quiz ? `
+        <div class="article-quiz">
+          <span>CHECK YOURSELF / 自测一下</span>
+          <h3>${escapeHtml(note.quiz.question)}</h3>
+          <p class="quiz-answer">先在心里回答，然后再查看参考答案。主动回忆比重复阅读更有效。</p>
+          <button type="button" id="show-answer-button">查看参考答案</button>
+        </div>
+      ` : ""}
       ${related.length ? `
         <div class="article-footer">
           <span>继续探索「${escapeHtml(course.name)}」</span>
@@ -395,11 +397,14 @@
     document.body.classList.remove("reading-surface");
     $("#reader-theme-button").classList.remove("reading-mode");
 
-    $("#show-answer-button").onclick = function () {
-      $(".quiz-answer").textContent = note.quiz.answer;
-      this.textContent = "参考答案";
-      this.disabled = true;
-    };
+    const showAnswerButton = $("#show-answer-button");
+    if (showAnswerButton) {
+      showAnswerButton.onclick = function () {
+        $(".quiz-answer").textContent = note.quiz.answer;
+        this.textContent = "参考答案";
+        this.disabled = true;
+      };
+    }
 
     $$("[data-scroll-section]", $("#reader-toc")).forEach((button) => {
       button.onclick = () => {
@@ -476,12 +481,13 @@
     reviewQueue = data.reviewCards.filter((card) => {
       const noteId = card.noteId;
       return state.reviews[noteId] !== "mastered";
-    }).slice(0, 6);
-    if (!reviewQueue.length) reviewQueue = data.reviewCards.slice(0, 3);
+    }).slice(0, 1);
+    if (!reviewQueue.length) reviewQueue = data.reviewCards.slice(0, 1);
     reviewIndex = 0;
     const mastered = Object.values(state.reviews).filter((value) => value === "mastered").length;
     $("#review-mastered").textContent = mastered;
     $("#review-due").textContent = reviewQueue.length;
+    $("#review-count").textContent = reviewQueue.length;
     $("#plan-today").textContent = reviewQueue.length;
     $("#review-total").textContent = reviewQueue.length;
     renderReviewCard();
@@ -544,7 +550,7 @@
         note.chapter,
         course.name,
         ...note.tags,
-        ...note.goals
+        ...(note.goals || [])
       ].join(" ").toLowerCase();
       return content.includes(normalized);
     });

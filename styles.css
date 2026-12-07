@@ -2775,6 +2775,55 @@ kbd {
   line-height: 2;
 }
 
+.source-photo {
+  position: relative;
+  margin: 30px 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.whiteboard-list {
+  margin: 22px 0 28px;
+  padding: 4px 0 4px 26px;
+  border-left: 2px solid var(--amber);
+  font-family: var(--serif);
+}
+
+.whiteboard-list li {
+  margin: 9px 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.reader-article .whiteboard-list li {
+  padding-left: 0;
+}
+
+.reader-article .whiteboard-list li::before {
+  display: none;
+}
+
+.whiteboard-list li::marker {
+  color: var(--amber-deep);
+}
+
+.source-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  background: #d8d8d4;
+}
+
+.source-photo figcaption {
+  padding: 11px 3px 1px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
 .article-callout {
   position: relative;
   margin: 28px 0;
